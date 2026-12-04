@@ -18,6 +18,28 @@ export const BusinessAbout: React.FC<BusinessAboutProps> = ({ business }) => {
         {business.description}
       </p>
 
+      {/* Price / Cost Range Display */}
+      {business.priceRange && (
+        <div className="mb-6 p-4 rounded-xl bg-emerald-50/90 border border-emerald-300 flex items-center justify-between shadow-2xs">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center font-black text-xs shadow-xs tracking-wider">
+              KES
+            </div>
+            <div>
+              <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block">
+                Product / Service Cost Range
+              </span>
+              <span className="text-base font-black text-slate-900">
+                {business.priceRange}
+              </span>
+            </div>
+          </div>
+          <span className="text-xs px-3 py-1.5 rounded-xl bg-emerald-700 text-white font-bold shadow-xs">
+            Verified Pricing
+          </span>
+        </div>
+      )}
+
       {/* Services List */}
       {business.services && business.services.length > 0 && (
         <div className="mb-6">

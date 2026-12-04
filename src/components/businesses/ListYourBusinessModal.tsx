@@ -72,6 +72,7 @@ export const ListYourBusinessModal: React.FC<ListYourBusinessModalProps> = ({
   const [mpesaType, setMpesaType] = useState<'Till' | 'Paybill' | 'Pochi la Biashara' | 'Send Money'>('Till');
   const [mpesaNumber, setMpesaNumber] = useState('');
   const [mpesaAccountName, setMpesaAccountName] = useState('');
+  const [priceRange, setPriceRange] = useState('');
 
   // 3 Photo slots: 1 Main Card Hero + 2 Additional Photos (Clean uploads without generic placeholders)
   const [photos, setPhotos] = useState<string[]>(['', '', '']);
@@ -161,6 +162,7 @@ export const ListYourBusinessModal: React.FC<ListYourBusinessModalProps> = ({
         tagline: tagline || `${name} in ${displayZone}, Kahawa West`,
         category: category,
         subCategory: subCategory || undefined,
+        priceRange: priceRange ? priceRange.trim() : undefined,
         operationType: operationType,
         zone: zone,
         customZone: zone === 'Other (Kahawa West Area)' ? customZone.trim() : undefined,
@@ -574,6 +576,26 @@ export const ListYourBusinessModal: React.FC<ListYourBusinessModalProps> = ({
                   <option value="freelancer">💻 Freelancer / Independent Professional</option>
                 </select>
               </div>
+            </div>
+
+            {/* Price / Cost Range */}
+            <div>
+              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                Product or Service Cost / Price Range (Optional)
+              </label>
+              <div className="relative">
+                <span className="absolute left-3 top-3 text-xs font-bold text-emerald-700">KES</span>
+                <input
+                  type="text"
+                  value={priceRange}
+                  onChange={(e) => setPriceRange(e.target.value)}
+                  placeholder="e.g. 200 – 1,500 per item, or Free Consultation"
+                  className="w-full pl-12 pr-3 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none font-medium text-xs sm:text-sm text-slate-900 bg-white"
+                />
+              </div>
+              <p className="text-[11px] text-slate-500 mt-1">
+                Kenyan consumer behavior: helps residents know your service or product cost range instantly before contacting you.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

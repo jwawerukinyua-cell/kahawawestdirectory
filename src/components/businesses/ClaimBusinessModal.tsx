@@ -74,6 +74,7 @@ export const ClaimBusinessModal: React.FC<ClaimBusinessModalProps> = ({
   const [customAreaName, setCustomAreaName] = useState(business.customZone || '');
   const [customLandmark, setCustomLandmark] = useState(business.landmark);
   const [customDescription, setCustomDescription] = useState(business.description);
+  const [customPriceRange, setCustomPriceRange] = useState(business.priceRange || '');
   const [servicesList, setServicesList] = useState<string[]>(business.services || []);
   const [newServiceInput, setNewServiceInput] = useState('');
 
@@ -199,6 +200,7 @@ export const ClaimBusinessModal: React.FC<ClaimBusinessModalProps> = ({
         customAreaName: customZone === 'Other (Kahawa West Area)' ? customAreaName.trim() : undefined,
         customLandmark,
         customDescription,
+        priceRange: customPriceRange ? customPriceRange.trim() : undefined,
         services: servicesList,
         photos: photos.slice(0, 3),
         mpesa: mpesaNumber
@@ -772,6 +774,22 @@ export const ClaimBusinessModal: React.FC<ClaimBusinessModalProps> = ({
                       onChange={(e) => setCustomTagline(e.target.value)}
                       className="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-xs sm:text-sm"
                     />
+                  </div>
+
+                  <div className="min-w-0 sm:col-span-2">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1">
+                      Product or Service Cost / Price Range
+                    </label>
+                    <div className="relative">
+                      <span className="absolute left-3 top-2.5 text-xs font-bold text-emerald-700">KES</span>
+                      <input
+                        type="text"
+                        value={customPriceRange}
+                        onChange={(e) => setCustomPriceRange(e.target.value)}
+                        placeholder="e.g. 300 – 2,000"
+                        className="w-full pl-12 pr-3 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:outline-none text-xs font-medium text-slate-900 bg-white"
+                      />
+                    </div>
                   </div>
                 </div>
 

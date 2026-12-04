@@ -97,52 +97,21 @@ import { FloatingKwestTvWidget } from './components/ui/FloatingKwestTvWidget';
 import { NotificationCenter } from './components/notifications/NotificationCenter';
 import { NotificationToast } from './components/notifications/NotificationToast';
 
-// Code-split heavy modals (LCP & TBT Optimization: saves >1MB from critical path)
-const BusinessDetailModal = lazy(() =>
-  import('./components/businesses/BusinessDetailModal').then((m) => ({ default: m.BusinessDetailModal }))
-);
-const EditBusinessModal = lazy(() =>
-  import('./components/businesses/EditBusinessModal').then((m) => ({ default: m.EditBusinessModal }))
-);
-const ClaimBusinessModal = lazy(() =>
-  import('./components/businesses/ClaimBusinessModal').then((m) => ({ default: m.ClaimBusinessModal }))
-);
-const ListYourBusinessModal = lazy(() =>
-  import('./components/businesses/ListYourBusinessModal').then((m) => ({ default: m.ListYourBusinessModal }))
-);
-const CommunityFeedbackModal = lazy(() =>
-  import('./components/community/feedback/CommunityFeedbackModal').then((m) => ({ default: m.CommunityFeedbackModal }))
-);
-const SubmitUpdateModal = lazy(() =>
-  import('./components/community/updates/SubmitUpdateModal').then((m) => ({ default: m.SubmitUpdateModal }))
-);
-const StoryReaderModal = lazy(() =>
-  import('./components/community/spotlight/StoryReaderModal').then((m) => ({ default: m.StoryReaderModal }))
-);
-const SubmitStoryModal = lazy(() =>
-  import('./components/community/spotlight/SubmitStoryModal').then((m) => ({ default: m.SubmitStoryModal }))
-);
-const EditorialReviewModal = lazy(() =>
-  import('./components/community/spotlight/EditorialReviewModal').then((m) => ({ default: m.EditorialReviewModal }))
-);
-const EmergencyModal = lazy(() =>
-  import('./components/EmergencyModal').then((m) => ({ default: m.EmergencyModal }))
-);
-const AboutModal = lazy(() =>
-  import('./components/about/AboutModal').then((m) => ({ default: m.AboutModal }))
-);
-const LegalModal = lazy(() =>
-  import('./components/legal/LegalModal').then((m) => ({ default: m.LegalModal }))
-);
-const AdEnquiryModal = lazy(() =>
-  import('./components/home/AdEnquiryModal').then((m) => ({ default: m.AdEnquiryModal }))
-);
-const InstallAppModal = lazy(() =>
-  import('./components/pwa/InstallAppModal').then((m) => ({ default: m.InstallAppModal }))
-);
-const SitemapModal = lazy(() =>
-  import('./components/seo/SitemapModal').then((m) => ({ default: m.SitemapModal }))
-);
+import { BusinessDetailModal } from './components/businesses/BusinessDetailModal';
+import { EditBusinessModal } from './components/businesses/EditBusinessModal';
+import { ClaimBusinessModal } from './components/businesses/ClaimBusinessModal';
+import { ListYourBusinessModal } from './components/businesses/ListYourBusinessModal';
+import { CommunityFeedbackModal } from './components/community/feedback/CommunityFeedbackModal';
+import { SubmitUpdateModal } from './components/community/updates/SubmitUpdateModal';
+import { StoryReaderModal } from './components/community/spotlight/StoryReaderModal';
+import { SubmitStoryModal } from './components/community/spotlight/SubmitStoryModal';
+import { EditorialReviewModal } from './components/community/spotlight/EditorialReviewModal';
+import { EmergencyModal } from './components/EmergencyModal';
+import { AboutModal } from './components/about/AboutModal';
+import { LegalModal } from './components/legal/LegalModal';
+import { AdEnquiryModal } from './components/home/AdEnquiryModal';
+import { InstallAppModal } from './components/pwa/InstallAppModal';
+import { SitemapModal } from './components/seo/SitemapModal';
 
 // Warm cache for deep-linked visitors so modals open instantly
 if (typeof window !== 'undefined') {

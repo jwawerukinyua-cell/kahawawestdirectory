@@ -342,13 +342,21 @@ const BusinessCardComponent: React.FC<BusinessCardProps> = ({
           </p>
 
           {/* Landmark spot */}
-          <div className="flex items-center gap-1.5 text-stone-500 text-xs mb-4">
+          <div className="flex items-center gap-1.5 text-stone-500 text-xs mb-2">
             <MapPin className="w-3.5 h-3.5 text-stone-400 flex-shrink-0" />
             <span className="truncate">
               {business.landmark}
               {business.customZone ? ` • ${business.customZone}` : ''}
             </span>
           </div>
+
+          {/* Price Range Badge */}
+          {business.priceRange && (
+            <div className="mb-3 inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              <span>🏷️ Cost:</span>
+              <span className="font-black text-emerald-950">{business.priceRange}</span>
+            </div>
+          )}
         </div>
 
         {/* Card Footer Actions */}
