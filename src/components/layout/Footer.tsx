@@ -240,6 +240,19 @@ export const Footer: React.FC<FooterProps> = ({
                     </a>
 
                     <a
+                      id="footer-youtube-tv-link"
+                      href="https://www.youtube.com/@kwest_tv"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 text-red-200 hover:text-white transition border border-red-500/40 text-xs font-bold shadow-xs"
+                      title="Subscribe to KWEST TV (@kwest_tv) on YouTube"
+                      aria-label="KWEST TV YouTube Channel"
+                    >
+                      <img src="/assets/aistudio/kwest_tv_0037b163.png" alt="KWEST TV Logo" className="w-4 h-4 rounded object-cover" />
+                      <span className="text-amber-300">📺 KWEST TV (Subscribe)</span>
+                    </a>
+
+                    <a
                       id="footer-tiktok-link"
                       href="https://www.tiktok.com/@kwestdirectory"
                       target="_blank"

@@ -93,6 +93,7 @@ export interface Business {
   rating: number;
   reviewCount: number;
   priceLevel: 'Budget' | 'Moderate' | 'Premium';
+  priceRange?: string; // e.g. "KSh 150 - 500" or "KSh 1,000 onwards"
   logo?: string; // Brand logo badge if available
   heroImage: string; // Main image shown on cards
   galleryImages: string[]; // 3 photos for standard/claimed listings, up to 5 for verified showcases

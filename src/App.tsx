@@ -93,6 +93,7 @@ import { CommunityUpdates } from './components/community/updates/CommunityUpdate
 import { MonetizationPlaceholders } from './components/home/MonetizationPlaceholders';
 import { JsonLdManager } from './components/seo/JsonLdManager';
 import { FloatingShareButton } from './components/ui/FloatingShareButton';
+import { FloatingKwestTvWidget } from './components/ui/FloatingKwestTvWidget';
 import { NotificationCenter } from './components/notifications/NotificationCenter';
 import { NotificationToast } from './components/notifications/NotificationToast';
 
@@ -1752,6 +1753,9 @@ export default function App() {
 
       {/* 5b. Floating Share KWEST Action Button */}
       <FloatingShareButton />
+
+      {/* 5c. Floating KWEST TV Nudge Widget */}
+      <FloatingKwestTvWidget />
 
       {/* 6. Mobile Zone Selector Drawer */}
       <MobileZoneDrawer
